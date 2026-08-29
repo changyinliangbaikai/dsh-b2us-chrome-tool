@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DSH Auto Chrome Tool</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mark" aria-hidden="true">DSH</div>
+        <div>
+          <h1>Auto Chrome Tool</h1>
+          <p class="subtitle">DeepSeek Harness 本地桥接</p>
+        </div>
+      </header>
+
+      <section class="status" aria-live="polite">
+        <span id="status-dot" class="status-dot" data-tone="idle"></span>
+        <span id="status-text">正在读取状态…</span>
+      </section>
+
+      <form id="bridge-form">
+        <div class="address-row">
+          <label>
+            <span>主机</span>
+            <select id="host" name="host">
+              <option value="127.0.0.1">127.0.0.1</option>
+              <option value="localhost">localhost</option>
+            </select>
+          </label>
+          <label>
+            <span>端口</span>
+            <input id="port" name="port" type="number" min="1" max="65535" required>
+          </label>
+        </div>
+
+        <label>
+          <span>配对令牌</span>
+          <input
+            id="token"
+            name="token"
+            type="password"
+            minlength="16"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="粘贴 DSH 显示的令牌"
+            required
+          >
+        </label>
+
+        <div class="actions">
+          <button id="connect" class="primary" type="submit">配对并连接</button>
+          <button id="disable" type="button">停用</button>
+        </div>
+      </form>
+
+      <aside>
+        首次配对必须由你点击按钮发起；Chrome 可能询问是否允许访问本地网络。
+        令牌仅保存在本扩展的受信任存储中。
+      </aside>
+
+      <footer>扩展 ID：<code id="extension-id"></code></footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

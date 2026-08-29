@@ -1,0 +1,14 @@
+node_modules/
+lib/
+extension/dist/
+coverage/
+output/
+.playwright-cli/
+*.tgz
+.dsh-auto-chrome/
+*.log
+.DS_Store
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

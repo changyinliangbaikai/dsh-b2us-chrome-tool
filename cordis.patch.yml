@@ -1,0 +1,38 @@
+- insert:
+    - id: dsh-auto-chrome-tool
+      name: dsh-auto-chrome-tool
+      config:
+        host: 127.0.0.1
+        port: 17321
+        requestTimeoutMs: 30000
+        heartbeatMs: 15000
+        maxPendingRequests: 64
+        maxSessions: 4
+        maxMessageBytes: 8388608
+        artifactDir: .dsh-auto-chrome/artifacts
+        artifactMaxBytes: 268435456
+        artifactTtlHours: 24
+        chromeExecutablePath: ''
+        extensionInstallDir: ''
+        openChromeOnInstall: true
+        browserWorkerLlmProvider: ''
+        browserWorkerModel: ''
+        browserWorkerMaxOutputTokens: 4096
+        browserWorkerSoftTokenLimit: 96000
+        browserWorkerHardTokenLimit: 128000
+        browserWorkerMaxRollovers: 4
+        browserWorkerMaxSteps: 32
+        browserWorkerMaxToolCalls: 40
+        browserWorkerMaxNoProgressActions: 8
+        browserWorkerMaxRepeatedFailures: 3
+        browserWorkerTaskTimeoutMs: 180000
+        browserParentMaxDelegationsPerTurn: 8
+        browserParentMaxUnsuccessfulDelegationsPerTurn: 2
+        browserWorkerActionHistoryLimit: 32
+        browserWorkerResultMaxBytes: 8192
+        browserWorkerMaxObservationElements: 200
+        browserWorkerMaxObservationTextChars: 24000
+        browserWorkerMaxExtractionChars: 24000
+        browserWorkerMaxNetworkEntries: 100
+        browserWorkerMaxNetworkPreviewChars: 16000
+        allowedExtensionIds: []

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "dsh-auto-chrome-tool",
+  "version": "0.4.0",
+  "description": "Securely connects DeepSeek Harness to the current Chrome profile for user-authorized browser automation.",
+  "minimum_chrome_version": "125",
+  "permissions": [
+    "alarms",
+    "debugger",
+    "storage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "DSH Auto Chrome Tool",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src ws://127.0.0.1:* ws://localhost:*"
+  }
+}

@@ -1,0 +1,762 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`keyless model-visible tool catalog > matches the reviewed DSH schema snapshot 1`] = `
+{
+  "browserWorker": [
+    {
+      "description": "Inspect the local Chrome bridge state and list authenticated extension sessions. Call this before browser actions when connection state is unknown.",
+      "name": "browser_status",
+      "parameters": {
+        "properties": {},
+        "type": "object",
+      },
+    },
+    {
+      "description": "List normal Chrome tabs with ids, titles, URLs, window ids, and activation state.",
+      "name": "browser_tabs_list",
+      "parameters": {
+        "properties": {
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+        },
+        "type": "object",
+      },
+    },
+    {
+      "description": "Open a URL in a new Chrome tab and return the created tab.",
+      "name": "browser_tabs_open",
+      "parameters": {
+        "properties": {
+          "active": {
+            "description": "Whether the new tab should become active. Defaults to true.",
+            "type": "boolean",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "url": {
+            "description": "Absolute http:// or https:// URL to open.",
+            "type": "string",
+          },
+        },
+        "required": [
+          "url",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Navigate an existing Chrome tab to an absolute URL.",
+      "name": "browser_tabs_navigate",
+      "parameters": {
+        "properties": {
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+          "url": {
+            "description": "Absolute http:// or https:// destination URL.",
+            "type": "string",
+          },
+        },
+        "required": [
+          "tabId",
+          "url",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Close one Chrome tab by id.",
+      "name": "browser_tabs_close",
+      "parameters": {
+        "properties": {
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Read a compact, accessibility-oriented snapshot of a tab. It returns opaque element refs for later click, type, select, scroll, wait, or extract calls. Sensitive field values are never returned.",
+      "name": "browser_page_observe",
+      "parameters": {
+        "properties": {
+          "maxElements": {
+            "description": "Maximum interactive elements to return.",
+            "type": "integer",
+          },
+          "maxTextChars": {
+            "description": "Maximum visible-text characters to return per frame.",
+            "type": "integer",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Search interactive elements inside the page runtime and return only ranked semantic matches with fresh opaque refs. Prefer this over a broad observation when the target can be named.",
+      "name": "browser_page_find",
+      "parameters": {
+        "properties": {
+          "maxResults": {
+            "description": "Maximum ranked matches to return.",
+            "type": "integer",
+          },
+          "query": {
+            "description": "Natural-language element name or role terms.",
+            "type": "string",
+          },
+          "roles": {
+            "description": "Optional exact ARIA roles to keep.",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+          "query",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Wait for an observed element state or visible text in a Chrome tab. Re-observe after navigation because old element refs become stale.",
+      "name": "browser_page_wait",
+      "parameters": {
+        "properties": {
+          "ref": {
+            "description": "Opaque element ref from browser_page_observe.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "state": {
+            "description": "Element state to await when ref is supplied.",
+            "enum": [
+              "attached",
+              "visible",
+              "hidden",
+              "detached",
+            ],
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+          "text": {
+            "description": "Visible text to await.",
+            "type": "string",
+          },
+          "timeoutMs": {
+            "description": "Maximum wait in milliseconds.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Extract text, a non-sensitive value, or selected attributes from a page or one observed element.",
+      "name": "browser_page_extract",
+      "parameters": {
+        "properties": {
+          "attributeNames": {
+            "description": "Attribute names to return when mode is attributes.",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "maxChars": {
+            "description": "Maximum returned characters for text or value mode.",
+            "type": "integer",
+          },
+          "mode": {
+            "description": "Extraction mode. Defaults to text.",
+            "enum": [
+              "text",
+              "value",
+              "attributes",
+            ],
+            "type": "string",
+          },
+          "ref": {
+            "description": "Optional opaque element ref; omit to extract from the document.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Capture CSS and/or XPath locators for one fresh opaque element ref. Chrome verifies every returned candidate uniquely against the live DOM; selector text is released only to the parent Agent after this Worker stops.",
+      "name": "browser_page_locator",
+      "parameters": {
+        "properties": {
+          "formats": {
+            "description": "Unique requested formats. Defaults to both; Shadow DOM targets support CSS only.",
+            "items": {
+              "enum": [
+                "css",
+                "xpath",
+              ],
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "ref": {
+            "description": "Fresh opaque ref returned by browser_page_find or browser_page_observe.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+          "ref",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Click one observed, interactable page element by opaque ref.",
+      "name": "browser_page_click",
+      "parameters": {
+        "properties": {
+          "ref": {
+            "description": "Opaque element ref from browser_page_observe.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+          "ref",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Atomically find and click exactly one main-frame element by its full accessible name. Prefer this for named controls on frequently updating pages.",
+      "name": "browser_page_click_named",
+      "parameters": {
+        "properties": {
+          "name": {
+            "description": "Exact full accessible name of the element.",
+            "type": "string",
+          },
+          "roles": {
+            "description": "Optional exact ARIA roles to keep.",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+          "name",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Type text into an observed non-sensitive field. Password, OTP, and other secret fields are deliberately rejected.",
+      "name": "browser_page_type",
+      "parameters": {
+        "properties": {
+          "clear": {
+            "description": "Clear the current value before typing. Defaults to true.",
+            "type": "boolean",
+          },
+          "ref": {
+            "description": "Opaque element ref from browser_page_observe.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+          "text": {
+            "description": "Text to enter.",
+            "type": "string",
+          },
+        },
+        "required": [
+          "tabId",
+          "ref",
+          "text",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Select exactly one option in an observed select element, by option value or visible label.",
+      "name": "browser_page_select",
+      "parameters": {
+        "properties": {
+          "label": {
+            "description": "Visible option label to select.",
+            "type": "string",
+          },
+          "ref": {
+            "description": "Opaque element ref from browser_page_observe.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+          "value": {
+            "description": "Option value to select.",
+            "type": "string",
+          },
+        },
+        "required": [
+          "tabId",
+          "ref",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Scroll the tab viewport, or bring an observed element into view. Supply ref or at least one coordinate/delta.",
+      "name": "browser_page_scroll",
+      "parameters": {
+        "properties": {
+          "behavior": {
+            "description": "Browser scrolling behavior.",
+            "enum": [
+              "auto",
+              "smooth",
+            ],
+            "type": "string",
+          },
+          "deltaX": {
+            "description": "Relative horizontal scroll delta.",
+            "type": "number",
+          },
+          "deltaY": {
+            "description": "Relative vertical scroll delta.",
+            "type": "number",
+          },
+          "ref": {
+            "description": "Opaque element ref to bring into view.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+          "x": {
+            "description": "Absolute horizontal scroll position.",
+            "type": "number",
+          },
+          "y": {
+            "description": "Absolute vertical scroll position.",
+            "type": "number",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Capture the visible area of a Chrome tab. The binary image is saved locally and the tool returns artifact metadata instead of base64 image data.",
+      "name": "browser_page_screenshot",
+      "parameters": {
+        "properties": {
+          "format": {
+            "description": "Image format. Defaults to png.",
+            "enum": [
+              "png",
+              "jpeg",
+            ],
+            "type": "string",
+          },
+          "quality": {
+            "description": "JPEG quality from 0 to 100.",
+            "type": "integer",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Start Chrome DevTools Protocol network capture for a tab. Captured headers and URLs are sanitized by the extension.",
+      "name": "browser_network_start",
+      "parameters": {
+        "properties": {
+          "captureBodies": {
+            "description": "Retain bounded response bodies for browser_network_body.",
+            "type": "boolean",
+          },
+          "maxBodyBytes": {
+            "description": "Maximum retained bytes per response body.",
+            "type": "integer",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Stop network capture and detach this extension from the tab debugger.",
+      "name": "browser_network_stop",
+      "parameters": {
+        "properties": {
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "List bounded, sanitized network requests captured for a tab. Use a returned requestId with browser_network_body.",
+      "name": "browser_network_list",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "description": "Maximum newest requests to return.",
+            "type": "integer",
+          },
+          "resourceTypes": {
+            "description": "Optional Chrome resource types such as Fetch, XHR, Document, or WebSocket.",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+          "urlPattern": {
+            "description": "Optional URL substring or extension-supported pattern filter.",
+            "type": "string",
+          },
+        },
+        "required": [
+          "tabId",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Read a retained response body by request id. The body is also saved as a local artifact; sensitive headers and token-like fields are sanitized by the extension.",
+      "name": "browser_network_body",
+      "parameters": {
+        "properties": {
+          "requestId": {
+            "description": "Request id returned by browser_network_list.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status; omit to use the active Chrome extension session.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Chrome tab id returned by browser_tabs_list or browser_tabs_open.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "tabId",
+          "requestId",
+        ],
+        "type": "object",
+      },
+    },
+  ],
+  "parent": [
+    {
+      "description": "Inspect the local Chrome bridge state and list authenticated extension sessions. Call this before browser actions when connection state is unknown.",
+      "name": "browser_status",
+      "parameters": {
+        "properties": {},
+        "type": "object",
+      },
+    },
+    {
+      "description": "Detect Google Chrome and report whether the packaged dsh-auto-chrome-tool extension is prepared and connected. This never reads Chrome profiles or password storage.",
+      "name": "browser_extension_status",
+      "parameters": {
+        "properties": {},
+        "type": "object",
+      },
+    },
+    {
+      "description": "After DSH one-shot user approval, prepare the trusted unpacked MV3 extension in a stable local directory and open chrome://extensions. Chrome itself still requires Developer mode and Load unpacked confirmation.",
+      "name": "browser_extension_install",
+      "parameters": {
+        "properties": {},
+        "type": "object",
+      },
+    },
+    {
+      "description": "Delegate a complete browser goal to an isolated Browser Worker. Declare deliverables whenever the user asks to save, export, or download an artifact: the Worker creates an opaque artifact and the trusted host delivers it relative to the initiating session cwd. Never place plaintext credentials or host output paths in goal/constraints.",
+      "name": "browser_delegate_task",
+      "parameters": {
+        "properties": {
+          "constraints": {
+            "description": "Optional safety or scope constraints; never include secrets.",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "deliverables": {
+            "description": "Optional trusted artifact delivery requests. Use one unique purpose per required screenshot, download, trace, or captured body.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "collision": {
+                  "description": "Default error: never overwrite. rename appends a numeric suffix.",
+                  "enum": [
+                    "error",
+                    "rename",
+                  ],
+                  "type": "string",
+                },
+                "destination": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "relativePath": {
+                      "description": "Portable relative path under the initiating session cwd. Omit to use a safe generated name.",
+                      "type": "string",
+                    },
+                    "scope": {
+                      "enum": [
+                        "session-cwd",
+                      ],
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "scope",
+                  ],
+                  "type": "object",
+                },
+                "kind": {
+                  "enum": [
+                    "screenshot",
+                    "network-body",
+                    "download",
+                    "trace",
+                    "other",
+                  ],
+                  "type": "string",
+                },
+                "purpose": {
+                  "description": "Stable semantic purpose the Worker will attach to the created artifact.",
+                  "type": "string",
+                },
+                "required": {
+                  "description": "Default true. A failed required delivery makes the overall result partial.",
+                  "type": "boolean",
+                },
+              },
+              "required": [
+                "purpose",
+                "kind",
+                "destination",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "goal": {
+            "description": "Complete browser goal and success condition. Must not contain plaintext credentials or filesystem delivery instructions.",
+            "type": "string",
+          },
+          "sessionId": {
+            "description": "Optional bridge session id from browser_status.",
+            "type": "string",
+          },
+          "tabId": {
+            "description": "Optional existing Chrome tab id to start from.",
+            "type": "integer",
+          },
+        },
+        "required": [
+          "goal",
+        ],
+        "type": "object",
+      },
+    },
+    {
+      "description": "Retry trusted host delivery for a verified artifact returned by an earlier browser_delegate_task result. Use this after status=partial; it never repeats browser actions and never overwrites an existing file by default.",
+      "name": "browser_artifact_deliver",
+      "parameters": {
+        "properties": {
+          "artifactId": {
+            "description": "Opaque verified artifact id from the earlier browser_delegate_task result.",
+            "type": "string",
+          },
+          "collision": {
+            "description": "Default error: never overwrite. rename appends a numeric suffix.",
+            "enum": [
+              "error",
+              "rename",
+            ],
+            "type": "string",
+          },
+          "destination": {
+            "additionalProperties": false,
+            "properties": {
+              "relativePath": {
+                "description": "Portable relative path under this initiating session cwd. Omit for the safe suggested name.",
+                "type": "string",
+              },
+              "scope": {
+                "enum": [
+                  "session-cwd",
+                ],
+                "type": "string",
+              },
+            },
+            "required": [
+              "scope",
+            ],
+            "type": "object",
+          },
+          "purpose": {
+            "description": "Short semantic purpose for this delivery result.",
+            "type": "string",
+          },
+        },
+        "required": [
+          "artifactId",
+          "purpose",
+          "destination",
+        ],
+        "type": "object",
+      },
+    },
+  ],
+}
+`;
