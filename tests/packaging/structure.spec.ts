@@ -32,7 +32,7 @@ describe('DSH package structure', () => {
         bundle: { patch: './cordis.patch.yml' },
         client: {
           inject: [
-            '@deepseek-ai/dsh-client-runtime',
+            '@deepseek-ai/dsh-client-ui-renderer',
             '@deepseek-ai/dsh-client-ui-settings',
             '@deepseek-ai/dsh-client-locale',
           ],
@@ -72,7 +72,7 @@ describe('DSH package structure', () => {
       expect(externalConfig).toContain(`'${packageName}'`)
     }
     expect(dependencies['@deepseek-ai/dsh-user-approval']).toBeUndefined()
-    expect(peers['@deepseek-ai/dsh-user-approval']).toBe('0.1.1-rc.2')
+    expect(peers['@deepseek-ai/dsh-user-approval']).toBe('0.1.2-alpha.2')
     expect(dependencies.fflate).toBe('^0.8.2')
     expect(externalConfig).toContain("'fflate'")
     expect(packageJson.bundledDependencies).toEqual(['fflate', 'ws'])

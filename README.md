@@ -89,7 +89,7 @@ export DSH_AUTO_CHROME_TOKEN="$(openssl rand -hex 32)"
 ```bash
 npm run build
 npm pack
-dsh plugin --profile web add ./dsh-auto-chrome-tool-0.4.0.tgz
+dsh plugin --profile web add ./dsh-auto-chrome-tool-0.4.1.tgz
 dsh --profile web --dump-config
 ```
 

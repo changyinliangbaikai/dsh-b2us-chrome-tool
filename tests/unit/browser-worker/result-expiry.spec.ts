@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { CallId, createToolResultMessage } from '@deepseek-ai/dsh-llm'
+import { createToolResultMessage, ToolCallId } from '@deepseek-ai/dsh-llm'
 import { Session, SessionId } from '@deepseek-ai/dsh-session'
 import {
   BROWSER_RESULT_EXPIRED_TEXT,
@@ -7,7 +7,7 @@ import {
 } from '../../../src/browser-worker/result-expiry.js'
 
 function appendResult(session: Session, turn: number, step: number, name: string, text: string): void {
-  const callId = CallId(`${name}-${turn}-${step}`)
+  const callId = ToolCallId(`${name}-${turn}-${step}`)
   const call = session.append('tool/call', { turn, step, callId, name, arguments: '{}' })
   session.append('tool/result', {
     turn,

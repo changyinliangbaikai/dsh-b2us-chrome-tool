@@ -74,7 +74,7 @@ dsh-auto-chrome-tool
 └─ ./client  Web：Settings > Plugins > Chrome 浏览器
 ```
 
-`package.json#dsh.client` 声明 Web 平台及 `client-runtime`、`ui-settings`、`locale` 依赖。`lib/client.js` 使用 Harness 模块加载器要求的 lazy-CJS closure factory；React 与 JSX runtime 从共享模块表取得，不复制 Cordis 或 React 单例。Client 通过 `settings.plugins.tab` 注册独立页签，通过 Slot inject 只接收 `loadStatus`、`copyText` 和下载 URL，React 组件不持有 Host `ctx`。
+`package.json#dsh.client` 声明 Web 平台及 `ui-renderer`、`ui-settings`、`locale` 依赖。`lib/client.js` 使用 Harness 模块加载器要求的 lazy-CJS closure factory；React 与 JSX runtime 从共享模块表取得，不复制 Cordis 或 React 单例。Client 通过 `settings.plugins.tab` 注册独立页签，通过 Slot inject 只接收 `loadStatus`、`copyText` 和下载 URL，React 组件不持有 Host `ctx`。
 
 Host 在可选的 `ctx.webServer` 存在时注册两个 exact route：
 
