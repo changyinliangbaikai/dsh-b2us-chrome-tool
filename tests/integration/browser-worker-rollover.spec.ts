@@ -79,10 +79,10 @@ describe('Browser Worker pressure rollover', () => {
       await parent.whenIdle()
 
       expect(children).toHaveLength(2)
-      expect(JSON.stringify(children[0]?.session.events)).toContain(marker)
-      expect(JSON.stringify(children[1]?.session.events)).not.toContain(marker)
-      expect(JSON.stringify(parent.session.events)).not.toContain(marker)
-      expect(JSON.stringify(parent.session.events)).toContain(result.summary)
+      expect(JSON.stringify(children[0]?.session.snapshotEvents())).toContain(marker)
+      expect(JSON.stringify(children[1]?.session.snapshotEvents())).not.toContain(marker)
+      expect(JSON.stringify(parent.session.snapshotEvents())).not.toContain(marker)
+      expect(JSON.stringify(parent.session.snapshotEvents())).toContain(result.summary)
       expect(harness.ctx.agents.list()).toEqual([parent])
       const checkpointBlock = adapter.requests[2]?.messages[0]?.content[0]
       expect(checkpointBlock?.type).toBe('text')

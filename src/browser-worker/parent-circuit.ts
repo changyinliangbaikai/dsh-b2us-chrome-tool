@@ -107,6 +107,6 @@ export class ParentBrowserCircuitBreaker {
 }
 
 function currentParentTurn(parent: Agent): number {
-  const latest = parent.session.events.findLast(event => event.type === 'turn/start')
+  const latest = parent.session.snapshotEvents().findLast(event => event.type === 'turn/start')
   return latest?.data.turn ?? 0
 }

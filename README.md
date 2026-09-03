@@ -16,6 +16,12 @@ Secure, local Chrome automation for [DeepSeek Harness](https://github.com/deepse
 > [!NOTE]
 > `dsh-b2us-chrome-tool` is the project and repository name. For compatibility, the installable npm package, Cordis row, runtime routes, and existing data paths still use the technical identifier `dsh-auto-chrome-tool`. Installation and configuration examples therefore use that identifier.
 
+## Harness 0.1.2-rc.1 compatibility
+
+Version `0.4.2` raises every exact DSH peer to `0.1.2-rc.1`; mixed Harness/plugin prerelease versions are unsupported. Harness made the mutable Session event array private in this release, so the plugin now reads history only through the public immutable `snapshotEvents()` and `eventAt()` accessors.
+
+This compatibility change does not rename tools, the Cordis row, HTTP routes, the extension protocol, or durable data directories, and it requires no data migration. Upgrade Harness and this plugin together before restarting the profile.
+
 ## Highlights
 
 | Area | What the plugin provides |
@@ -65,7 +71,7 @@ See [Security model](./docs/SECURITY.md) for the complete threat model and trust
 
 - Node.js `^22.19.0 || >=24.0.0`
 - Google Chrome 125 or later
-- The exact DSH `0.1.2-alpha.2` and Cordis `4.0.2` peer versions declared in [`package.json`](./package.json)
+- The exact DSH `0.1.2-rc.1` and Cordis `4.0.2` peer versions declared in [`package.json`](./package.json)
 - A bridge token with at least 16 characters, supplied as `authToken` or `DSH_AUTO_CHROME_TOKEN`
 
 ## Quick start
@@ -98,7 +104,7 @@ export DSH_AUTO_CHROME_TOKEN="$(openssl rand -hex 32)"
 
 npm run build
 npm pack
-dsh plugin --profile web add ./dsh-auto-chrome-tool-0.4.1.tgz
+dsh plugin --profile web add ./dsh-auto-chrome-tool-0.4.2.tgz
 dsh --profile web --dump-config
 ```
 
@@ -185,7 +191,7 @@ Automated extension simulation proves the protocol and bridge only. It does not 
 - Standard Chrome requires manual **Developer mode → Load unpacked** confirmation. The plugin does not bypass Chrome's installation policy.
 - The extension requests broad site and debugger permissions because full-page DOM control, screenshots, and opt-in network-body capture require them.
 - Browser Worker isolation is an Agent/Session/tool/context boundary inside the DSH process, not an operating-system process boundary.
-- DSH `0.1.2-alpha.2` is a developer-preview dependency; compatibility is intentionally pinned to exact peer versions.
+- DSH `0.1.2-rc.1` is a prerelease dependency; compatibility is intentionally pinned to exact peer versions.
 
 ## Documentation
 

@@ -47,7 +47,12 @@ describe('native DSH one-shot setup approval', () => {
       { type: 'turn/start', data: { turn: 1 } },
     ]
     const session = {
-      events: auditEvents,
+      get seq() {
+        return auditEvents.length
+      },
+      eventAt(seq: number) {
+        return auditEvents[seq]
+      },
       append(type: string, data: unknown) {
         auditEvents.push({ type, data })
       },

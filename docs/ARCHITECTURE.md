@@ -35,7 +35,7 @@ flowchart TD
 |---|---|---|
 | DSH tools | 参数 schema、工具说明、canonical JSON 输出 | Chrome API 细节 |
 | Browser Worker | 独立 Session、低层工具编排、确定性 checkpoint、rollover | 向父会话暴露页面数据 |
-| Parent browser circuit | 按父 Session 当前回合累计委派/失败并返回结构化 blocker | 取消主 Agent、限制 DSH 其他工具或跨用户回合永久封锁 |
+| Parent browser circuit | 通过 Session 公开的不可变历史快照按当前回合累计委派/失败，并返回结构化 blocker | 读取私有 Session 状态、取消主 Agent、限制 DSH 其他工具或跨用户回合永久封锁 |
 | Artifact delivery | 验证 Worker-owned opaque ID、限定父 session cwd、安全复制与 delivery-only retry | 重新执行浏览器动作、覆盖既有文件或接受页面提供的路径 |
 | Locator store | 校验扩展返回的选择器 bundle、绑定 Worker 所有权、在 Worker 结束后解析给父 Agent | 接受模型编写的选择器或把 selector text 暴露给 Worker |
 | BrowserController | action 调度、artifact 后处理 | WebSocket 生命周期 |

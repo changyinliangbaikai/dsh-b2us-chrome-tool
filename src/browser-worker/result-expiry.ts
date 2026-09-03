@@ -11,10 +11,10 @@ interface StepPosition {
 
 /** Replace old browser result surface nodes while preserving their complete event envelope. */
 export function expireBrowserToolResults(session: Session, current: StepPosition): number {
-  const namesByCallId = toolNames(session.events)
+  const namesByCallId = toolNames(session.snapshotEvents())
   const candidates: Array<SessionEvent<'tool/result'>> = []
   for (const seq of [...session.surface.nodes]) {
-    const event = session.events[seq]
+    const event = session.eventAt(seq)
     if (event?.type !== 'tool/result' || isExpired(event)) continue
     const callId = String(event.data.message.source.callId)
     if (!isLowLevelBrowserTool(namesByCallId.get(callId) ?? '')) continue

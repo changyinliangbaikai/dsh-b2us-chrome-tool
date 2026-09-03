@@ -90,9 +90,9 @@ describe('real DSH Browser Worker composition', () => {
       await parent.whenIdle()
 
       expect(child).toBeDefined()
-      expect(JSON.stringify(child?.session.events)).toContain(marker)
-      expect(JSON.stringify(parent.session.events)).not.toContain(marker)
-      expect(JSON.stringify(parent.session.events)).toContain(result.summary)
+      expect(JSON.stringify(child?.session.snapshotEvents())).toContain(marker)
+      expect(JSON.stringify(parent.session.snapshotEvents())).not.toContain(marker)
+      expect(JSON.stringify(parent.session.snapshotEvents())).toContain(result.summary)
       expect(harness.ctx.agents.list()).toEqual([parent])
 
       const parentTools = adapter.requests[0]?.tools?.map(tool => tool.name).sort()

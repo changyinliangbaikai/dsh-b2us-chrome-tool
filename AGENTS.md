@@ -17,6 +17,7 @@ This repository is the independently released `dsh-auto-chrome-tool` out-of-tree
 - Keep the extension protocol versioned and validate every message, origin, nonce/HMAC, size, concurrency, timeout, URL, filesystem, and artifact boundary.
 - All Cordis registrations and long-lived resources require lifecycle disposal. Unload, failure, cancellation, or Worker rollover must not leave listeners, routes, sockets, timers, sessions, or pending requests.
 - Browser page content belongs to the isolated Worker. The parent Agent receives only the bounded typed result and explicit artifact delivery state defined by the plugin.
+- Read Session history only through public immutable accessors such as `snapshotEvents()` and `eventAt()`; never depend on Harness's private live event storage.
 - Preserve DSH approval for extension preparation and other privileged actions. No initialization path may manufacture approval or bypass sandbox policy.
 - Deployment-varying values belong in the validated `Config` and complete `cordis.patch.yml` row. Do not hide operational tunables in constants.
 - Update README, architecture, security, development, verification notes, schemas, and user-facing locale strings with the behavior they describe.

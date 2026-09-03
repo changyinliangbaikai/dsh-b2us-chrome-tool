@@ -24,6 +24,7 @@ function agent(depth = 0): Agent {
       version: 0,
       id,
       createdAt: Date.now(),
+      isSeeded: false,
       cwd: '/work',
     }),
   } as unknown as Agent

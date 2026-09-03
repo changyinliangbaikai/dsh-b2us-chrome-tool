@@ -12,6 +12,7 @@
 - `npm run check`：串行执行上述全部本地可运行门禁。
 - Cordis lifecycle：通过真实 `Context`、`ToolRuntime` 和 plugin fiber 验证注册、卸载、tool 清理与端口释放。
 - DSH CLI smoke：新 profile 安装 tarball 后执行 `--dump-config`。当前托管环境无法完成的项目必须明确标记 `NOT RUN`。
+- 兼容基线：开发依赖与 peer dependency 必须精确锁定 DSH `0.1.2-rc.1`；Session 历史只能通过公开的 `snapshotEvents()` 和 `eventAt()` 读取，不得依赖私有事件数组。
 
 Chrome MV3 代码运行在浏览器拥有的 service worker、content script 和 popup realm 中，Harness 设置页运行在 React Web Client realm。官方 DSH 仓库也会把环境专属浏览器源码从宿主 V8 逐文件门禁中排除。本项目的逐文件 100% 门禁覆盖 Host（含 `src/settings/**`），不把 `src/extension/**` 或 `src/client/**` 计入宿主统计；Client 由 JSDOM 组件/Slot 组合测试和发布 bundle 静态检查覆盖，扩展纯逻辑由 JSDOM/Node 用例覆盖，真实浏览器行为归属 Chrome E2E 车道。排除项不能被计入“100% 宿主覆盖率”。
 

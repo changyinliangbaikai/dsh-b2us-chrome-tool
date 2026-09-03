@@ -16,6 +16,12 @@
 > [!NOTE]
 > `dsh-b2us-chrome-tool` 是项目与仓库名称。为保持兼容，当前可安装 npm 包、Cordis row、运行时路由和既有数据路径仍使用技术标识 `dsh-auto-chrome-tool`，因此安装及配置示例会继续使用该标识。
 
+## Harness 0.1.2-rc.1 兼容性
+
+`0.4.2` 将全部 DSH 精确 peer 版本提升到 `0.1.2-rc.1`，不支持混用不同 Harness/插件预发布版本。Harness 在该版本中将可变的 Session 事件数组改为私有成员，因此插件现只通过公开、不可变的 `snapshotEvents()` 与 `eventAt()` 访问历史。
+
+本次兼容调整不会改变 tools、Cordis row、HTTP 路由、扩展协议或持久化数据目录，也不需要迁移数据。请同时升级 Harness 与本插件，再重启 Profile。
+
 ## 核心能力
 
 | 领域 | 插件能力 |
@@ -65,7 +71,7 @@ DeepSeek Harness / 父 Agent
 
 - Node.js `^22.19.0 || >=24.0.0`
 - Google Chrome 125 或更高版本
-- [`package.json`](./package.json) 声明的精确 DSH `0.1.2-alpha.2` 与 Cordis `4.0.2` peer 版本
+- [`package.json`](./package.json) 声明的精确 DSH `0.1.2-rc.1` 与 Cordis `4.0.2` peer 版本
 - 至少 16 个字符的 bridge token，通过 `authToken` 或 `DSH_AUTO_CHROME_TOKEN` 提供
 
 ## 快速开始
@@ -98,7 +104,7 @@ export DSH_AUTO_CHROME_TOKEN="$(openssl rand -hex 32)"
 
 npm run build
 npm pack
-dsh plugin --profile web add ./dsh-auto-chrome-tool-0.4.1.tgz
+dsh plugin --profile web add ./dsh-auto-chrome-tool-0.4.2.tgz
 dsh --profile web --dump-config
 ```
 
@@ -185,7 +191,7 @@ npm pack --dry-run
 - 普通 Chrome 仍需人工完成**开发者模式 → 加载已解压的扩展程序**确认；插件不会绕过 Chrome 安装策略。
 - 扩展需要广域站点权限和 debugger 权限，才能实现全页 DOM 控制、截图及按需网络正文捕获。
 - Browser Worker 隔离是 DSH 进程内的 Agent/Session/tool/context 边界，并非操作系统进程级隔离。
-- DSH `0.1.2-alpha.2` 仍为 Developer Preview 依赖，本项目有意固定精确 peer 版本。
+- DSH `0.1.2-rc.1` 仍为预发布依赖，本项目有意固定精确 peer 版本。
 
 ## 文档
 

@@ -9,6 +9,7 @@ function parent(id: string, turn?: number): Agent {
     version: 0,
     id: sessionId,
     createdAt: Date.now(),
+    isSeeded: false,
   })
   if (turn !== undefined) session.append('turn/start', { turn })
   return { id: sessionId, options: {}, session } as unknown as Agent

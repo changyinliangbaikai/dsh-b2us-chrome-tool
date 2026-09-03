@@ -45,11 +45,13 @@ describe('Browser Worker one-step tool-result retention', () => {
   it('ignores an orphan result whose originating tool name is unavailable', () => {
     const source = Session.create(SessionId('worker-orphan-result-source'))
     appendResult(source, 1, 1, 'browser_page_observe', 'UNCLASSIFIED RESULT')
-    const result = source.events[1]
+    const result = source.snapshotEvents()[1]
     if (result?.type !== 'tool/result') throw new Error('Missing result fixture.')
     const append = vi.fn()
+    const events = [{ ...result, seq: 0 }]
     const orphanOnly = {
-      events: [{ ...result, seq: 0 }],
+      snapshotEvents: () => events,
+      eventAt: (seq: number) => events[seq],
       surface: { nodes: new Set([0]) },
       append,
     } as unknown as Session

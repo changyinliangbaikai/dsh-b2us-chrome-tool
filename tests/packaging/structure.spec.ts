@@ -72,7 +72,7 @@ describe('DSH package structure', () => {
       expect(externalConfig).toContain(`'${packageName}'`)
     }
     expect(dependencies['@deepseek-ai/dsh-user-approval']).toBeUndefined()
-    expect(peers['@deepseek-ai/dsh-user-approval']).toBe('0.1.2-alpha.2')
+    expect(peers['@deepseek-ai/dsh-user-approval']).toBe('0.1.2-rc.1')
     expect(dependencies.fflate).toBe('^0.8.2')
     expect(externalConfig).toContain("'fflate'")
     expect(packageJson.bundledDependencies).toEqual(['fflate', 'ws'])
@@ -168,7 +168,7 @@ describe('MV3 source manifest', () => {
     const manifest = readJson(sourceManifestPath)
     expect(manifest.manifest_version).toBe(3)
     expect(manifest.name).toBeTypeOf('string')
-    expect(manifest.version).toMatch(/^\d+\.\d+\.\d+/)
+    expect(manifest.version).toBe(readJson(join(projectRoot, 'package.json')).version)
     expect(manifest.background).toMatchObject({ type: 'module' })
     expect((manifest.background as Record<string, unknown>).service_worker).toBeTypeOf('string')
     expect(Number.parseInt(String(manifest.minimum_chrome_version), 10)).toBeGreaterThanOrEqual(116)

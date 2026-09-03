@@ -40,6 +40,7 @@ function parent(id: string, depth = 0, cwd?: string): Agent {
       version: 0,
       id: sessionId,
       createdAt: Date.now(),
+      isSeeded: false,
       ...(cwd === undefined ? {} : { cwd }),
     }),
   } as unknown as Agent
